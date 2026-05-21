@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Pixel Draw</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100vw;
+        height: 100vh;
+        background: #383838;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        overflow: hidden;
+        font-family: Arial;
+      }
+
+      .matoss {
+        display: flex;
+        gap: 100px;
+        align-items: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      #eraser {
+        background: white;
+      }
+
+      #clear {
+        background: rgb(7, 7, 7);
+        color: white;
+      }
+
+      .container {
+        width: 500px;
+        height: 500px;
+
+        background: rgb(0, 0, 0);
+
+        display: flex;
+        flex-wrap: wrap;
+
+        overflow: hidden;
+
+        border: 4px solid #333;
+      }
+
+      .pixel {
+        width: 10px;
+        height: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="matoss">
+      <input type="color" id="colorPicker" />
+
+      <button id="eraser">Gommer</button>
+
+      <button id="clear">Effacer</button>
+    </div>
+
+    <div class="container"></div>
+
+    <script>
+      let container = document.querySelector(".container");
+
+      let colorPicker = document.getElementById("colorPicker");
+
+      let clearBtn = document.getElementById("clear");
+
+      let eraserBtn = document.getElementById("eraser");
+
+      let currentColor = "#000000";
+
+      let mouseDown = false;
+
+      document.body.onmousedown = () => {
+        mouseDown = true;
+      };
+
+      document.body.onmouseup = () => {
+        mouseDown = false;
+      };
+
+      colorPicker.addEventListener("input", function () {
+        currentColor = this.value;
+      });
+
+      eraserBtn.addEventListener("click", function () {
+        currentColor = "black";
+      });
+
+      for (let i = 0; i < 4900; i++) {
+        let pixel = document.createElement("div");
+
+        pixel.classList.add("pixel");
+
+        pixel.addEventListener("mouseover", function () {
+          if (mouseDown) {
+            pixel.style.backgroundColor = currentColor;
+          }
+        });
+
+        pixel.addEventListener("click", function () {
+          pixel.style.backgroundColor = currentColor;
+        });
+
+        container.appendChild(pixel);
+      }
+
+      clearBtn.addEventListener("click", function () {
+        let pixels = document.querySelectorAll(".pixel");
+
+        pixels.forEach(function (pixel) {
+          pixel.style.backgroundColor = "black";
+        });
+      });
+    </script>
+  </body>
+</html>

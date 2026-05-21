@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Game</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100vw;
+        height: 100vh;
+
+        background: #1e1e1e;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 20px;
+
+        font-family: Arial;
+      }
+
+      h1 {
+        color: white;
+      }
+
+      .container {
+        width: 500px;
+        height: 500px;
+
+        background: black;
+
+        border: 4px solid white;
+
+        position: relative;
+
+        overflow: hidden;
+      }
+
+      .snake {
+        width: 15px;
+        height: 15px;
+
+        background: lime;
+
+        position: absolute;
+
+        border-radius: 3px;
+      }
+
+      .food {
+        width: 15px;
+        height: 15px;
+
+        background: red;
+
+        position: absolute;
+
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Score : <span id="score">0</span></h1>
+
+    <div class="container"></div>
+
+    <script>
+      let container = document.querySelector(".container");
+      let scoreText = document.getElementById("score");
+
+      let snake = [
+        { x: 0, y: 0 }
+      ];
+
+      let direction = "right";
+
+      let score = 0;
+
+      let food = {
+        x: 150,
+        y: 150
+      };
+
+      // Création nourriture
+      let foodElement = document.createElement("div");
+
+      foodElement.classList.add("food");
+
+      container.appendChild(foodElement);
+
+      // Touches clavier
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" && direction !== "left") {
+          direction = "right";
+        }
+
+        if (e.key === "ArrowLeft" && direction !== "right") {
+          direction = "left";
+        }
+
+        if (e.key === "ArrowUp" && direction !== "down") {
+          direction = "up";
+        }
+
+        if (e.key === "ArrowDown" && direction !== "up") {
+          direction = "down";
+        }
+      });
+
+      function drawSnake() {
+        // Supprimer ancien serpent
+        document.querySelectorAll(".snake").forEach((part) => {
+          part.remove();
+        });
+
+        // Dessiner serpent
+        snake.forEach((part) => {
+          let snakePart = document.createElement("div");
+
+          snakePart.classList.add("snake");
+
+          snakePart.style.left = part.x + "px";
+          snakePart.style.top = part.y + "px";
+
+          container.appendChild(snakePart);
+        });
+      }
+
+      function moveSnake() {
+        // Nouvelle tête
+        let head = {
+          x: snake[0].x,
+          y: snake[0].y
+        };
+
+        // Direction
+        if (direction === "right") head.x += 15;
+        if (direction === "left") head.x -= 15;
+        if (direction === "up") head.y -= 15;
+        if (direction === "down") head.y += 15;
+
+        // Bordures
+        if (head.x >= 500) head.x = 0;
+        if (head.x < 0) head.x = 485;
+
+        if (head.y >= 500) head.y = 0;
+        if (head.y < 0) head.y = 485;
+
+        // Ajouter tête
+        snake.unshift(head);
+
+        // Collision nourriture
+        if (head.x === food.x && head.y === food.y) {
+          score++;
+
+          scoreText.textContent = score;
+
+          // Nouvelle position nourriture
+          food.x = Math.floor(Math.random() * 33) * 15;
+          food.y = Math.floor(Math.random() * 33) * 15;
+        } else {
+          // Retirer queue
+          snake.pop();
+        }
+
+        drawSnake();
+
+        // Affichage nourriture
+        foodElement.style.left = food.x + "px";
+        foodElement.style.top = food.y + "px";
+      }
+
+      // Lancer jeu
+      setInterval(moveSnake, 100);
+    </script>
+  </body>
+</html>
